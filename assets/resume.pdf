@@ -1,0 +1,61 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 1523 >>
+stream
+BT
+/F1 10 Tf
+50 750 Td
+15 TL
+/F1 15 Tf (Priyadarshini K) Tj T* /F1 10 Tf
+(B.Tech Information Technology \\(AI/ML Focus\\) | Chennai Institute of Technology) Tj T*
+(Email: kpriyadarshini2011@gmail.com) Tj T*
+(GitHub: https://github.com/priyadarshinikit2025-del) Tj T*
+(LinkedIn: https://www.linkedin.com/in/priyadarshini-k-043748381) Tj T*
+() Tj T*
+(EDUCATION) Tj T*
+(Chennai Institute of Technology - B.Tech Information Technology \\(Sep 2025 - Apr 2029\\) | CGPA: 8.55) Tj T*
+(ADIT Course - BSS Computer Centre \\(2025\\)) Tj T*
+() Tj T*
+(EXPERIENCE) Tj T*
+(Artificial Intelligence Intern, Swynex Technologies \\(Remote, Nov 2026 - Dec 2026\\)) Tj T*
+(- Developed three AI applications: SMS Spam Detection, CampusAssist AI Chatbot, AI Resume Analyzer.) Tj T*
+(- Applied NLP, machine learning, prompt engineering, and Gemini API integration.) Tj T*
+(- Performed model evaluation, automated testing, and debugging.) Tj T*
+() Tj T*
+(PROJECTS) Tj T*
+(1. AI Resume Analyzer & Job Matcher \\(Gemini API, NLP\\)) Tj T*
+(2. CampusAssist AI, Customer Support Chatbot \\(Gemini API, Streamlit, JSON FAQ\\)) Tj T*
+(3. SMS Spam Message Detection \\(TF-IDF, Multinomial Naive Bayes, 97.76% accuracy\\)) Tj T*
+() Tj T*
+(SKILLS & PROBLEM SOLVING) Tj T*
+(Languages: Python, Java, C, C++ | Web: HTML, CSS, JavaScript) Tj T*
+(AI/ML: Machine Learning, Deep Learning, Generative AI, NLP, Gemini API, Scikit-learn, Streamlit) Tj T*
+(Core & Tools: DSA \\(180+ LeetCode problems solved\\), OOP, Git, GitHub, VS Code, Google Antigravity) Tj T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001816 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1886
+%%EOF

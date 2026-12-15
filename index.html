@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <!-- Primary SEO Meta Tags -->
+  <title>Priyadarshini K | B.Tech IT Student &amp; AI/ML Developer</title>
+  <meta
+    name="description"
+    content="Personal portfolio of Priyadarshini K, a B.Tech Information Technology student at Chennai Institute of Technology focused on AI/ML, Generative AI, NLP, and Gemini API applications."
+  />
+  <meta
+    name="keywords"
+    content="Priyadarshini K, AI ML Portfolio, Generative AI Developer, NLP Practitioner, B.Tech IT, Chennai Institute of Technology, Gemini API, Python, Machine Learning"
+  />
+  <meta name="author" content="Priyadarshini K" />
+  <meta name="theme-color" content="#0a0a14" />
+
+  <!-- Open Graph / Social Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Priyadarshini K | AI/ML &amp; Generative AI Portfolio" />
+  <meta
+    property="og:description"
+    content="Explore AI/ML, NLP, and Generative AI projects by Priyadarshini K — B.Tech IT student building practical intelligent applications."
+  />
+  <meta property="og:site_name" content="Priyadarshini K Portfolio" />
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Priyadarshini K | AI/ML &amp; Generative AI Portfolio" />
+  <meta
+    name="twitter:description"
+    content="B.Tech Information Technology student (AI/ML focus) building NLP, Machine Learning, and Gemini API solutions."
+  />
+
+  <!-- Inline SVG Neon Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0a14'/%3E%3Cpolygon points='8,4 56,4 60,8 60,56 56,60 8,60 4,56 4,8' fill='none' stroke='%2300f0ff' stroke-width='2.5'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-weight='700' font-size='26' fill='%2300f0ff'%3EPK%3C/text%3E%3C/svg%3E"
+  />
+
+  <!-- Google Fonts: Orbitron (Headings), Inter (Body), JetBrains Mono (Code/Tags) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Accessible skip link for keyboard users -->
+  <a class="skip-link" href="#home">Skip to main content</a>
+
+  <!-- Subtle fixed cyberpunk overlays (grid, scanlines, noise) -->
+  <div class="cyber-bg" aria-hidden="true">
+    <div class="cyber-grid"></div>
+    <div class="cyber-scanlines"></div>
+    <div class="cyber-noise"></div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Primary navigation">
+      <a href="#home" class="nav-logo" aria-label="Priyadarshini K Home">
+        <span class="logo-bracket">[</span>PK<span class="logo-accent">.AI</span><span class="logo-bracket">]</span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+        <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+        <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+        <li><a href="#experience" class="nav-link" data-section="experience">Experience</a></li>
+        <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+        <li><a href="#education" class="nav-link" data-section="education">Education</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. HERO SECTION -->
+    <section id="home" class="hero-section">
+      <!-- Lightweight Matrix / Cyber Particle Canvas (paused when hidden or reduced motion) -->
+      <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+
+      <div class="container hero-content">
+        <p class="hero-kicker mono-tag">
+          <span class="status-dot" aria-hidden="true"></span>
+          SYS.ONLINE // B.TECH_IT :: AI/ML_FOCUS
+        </p>
+
+        <h1 class="hero-title">
+          Hi, I'm
+          <span class="glitch-name" data-text="Priyadarshini K">Priyadarshini K</span>
+        </h1>
+
+        <p class="hero-typing-wrap" aria-live="polite">
+          <span class="typing-prefix mono-tag">&gt;_</span>
+          <span id="typing-text" class="typing-text">AI/ML Enthusiast</span><span class="typing-cursor" aria-hidden="true">|</span>
+        </p>
+
+        <p class="hero-intro">
+          B.Tech Information Technology student crafting practical intelligent applications with NLP, Machine Learning, and the Gemini API.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">
+            <span>View Projects</span>
+          </a>
+          <a href="assets/resume.pdf" download="Priyadarshini_K_Resume.pdf" class="btn btn-secondary">
+            <span>Download Resume</span>
+          </a>
+          <a href="#contact" class="btn btn-ghost">
+            <span>Contact Me</span>
+          </a>
+        </div>
+
+        <div class="hero-socials" aria-label="Social profiles">
+          <a
+            href="https://github.com/priyadarshinikit2025-del"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-icon-link"
+            aria-label="Priyadarshini K on GitHub"
+            title="GitHub"
+          >
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+              <path d="M12 0.297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+            </svg>
+            <span class="sr-only">GitHub</span>
+          </a>
+          <a
+            href="https://www.linkedin.com/in/priyadarshini-k-043748381"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-icon-link"
+            aria-label="Priyadarshini K on LinkedIn"
+            title="LinkedIn"
+          >
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+            </svg>
+            <span class="sr-only">LinkedIn</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT SECTION -->
+    <section id="about" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index mono-tag">01 // PROFILE</span>
+          <h2 class="section-title">About Me</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="cyber-card about-bio">
+            <div class="card-corner-accent" aria-hidden="true"></div>
+            <p>
+              I am <strong>Priyadarshini K</strong>, a B.Tech Information Technology student at Chennai Institute of Technology (2025–2029, CGPA 8.55) with a strong focus on Artificial Intelligence and Machine Learning.
+            </p>
+            <p>
+              I build practical AI applications powered by Natural Language Processing, classical machine learning, and the Gemini API—turning complex problems into reliable, user-focused tools.
+            </p>
+            <p>
+              Alongside developing end-to-end AI projects and strengthening my fundamentals in Data Structures &amp; Algorithms, I focus on model evaluation, automated testing, and clean engineering practices.
+            </p>
+          </div>
+
+          <div class="stats-grid" aria-label="Key highlights">
+            <article class="cyber-card stat-card">
+              <div class="stat-value">
+                <span class="counter" data-target="3" data-decimals="0">3</span>
+              </div>
+              <p class="stat-label">AI Projects Built</p>
+              <span class="stat-tag mono-tag">NLP // GENAI // ML</span>
+            </article>
+
+            <article class="cyber-card stat-card">
+              <div class="stat-value">
+                <span class="counter" data-target="180" data-decimals="0">180</span><span class="stat-suffix">+</span>
+              </div>
+              <p class="stat-label">LeetCode Problems</p>
+              <span class="stat-tag mono-tag">DSA // ALGORITHMS</span>
+            </article>
+
+            <article class="cyber-card stat-card stat-card--highlight">
+              <div class="stat-value">
+                <span class="counter" data-target="97.76" data-decimals="2">97.76</span><span class="stat-suffix">%</span>
+              </div>
+              <p class="stat-label">Spam-Detection Accuracy</p>
+              <span class="stat-tag mono-tag">TF-IDF // NAIVE BAYES</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SKILLS SECTION -->
+    <section id="skills" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index mono-tag">02 // ARSENAL</span>
+          <h2 class="section-title">Technical Skills</h2>
+        </div>
+
+        <div class="skills-grid">
+          <article class="cyber-card skill-card">
+            <h3 class="skill-category">Programming</h3>
+            <ul class="badge-list">
+              <li class="neon-badge">Python</li>
+              <li class="neon-badge">Java</li>
+              <li class="neon-badge">C</li>
+              <li class="neon-badge">C++</li>
+            </ul>
+          </article>
+
+          <article class="cyber-card skill-card">
+            <h3 class="skill-category">AI / ML</h3>
+            <ul class="badge-list">
+              <li class="neon-badge">Machine Learning</li>
+              <li class="neon-badge">Deep Learning</li>
+              <li class="neon-badge">Generative AI</li>
+              <li class="neon-badge">NLP</li>
+              <li class="neon-badge">Gemini API</li>
+            </ul>
+          </article>
+
+          <article class="cyber-card skill-card">
+            <h3 class="skill-category">Core</h3>
+            <ul class="badge-list">
+              <li class="neon-badge">Data Structures &amp; Algorithms</li>
+              <li class="neon-badge">Object-Oriented Programming</li>
+            </ul>
+          </article>
+
+          <article class="cyber-card skill-card">
+            <h3 class="skill-category">Web</h3>
+            <ul class="badge-list">
+              <li class="neon-badge">HTML</li>
+              <li class="neon-badge">CSS</li>
+              <li class="neon-badge">JavaScript</li>
+            </ul>
+          </article>
+
+          <article class="cyber-card skill-card">
+            <h3 class="skill-category">Tools</h3>
+            <ul class="badge-list">
+              <li class="neon-badge">Git</li>
+              <li class="neon-badge">GitHub</li>
+              <li class="neon-badge">VS Code</li>
+              <li class="neon-badge">Google Antigravity</li>
+              <li class="neon-badge">Streamlit</li>
+              <li class="neon-badge">Scikit-learn</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. EXPERIENCE SECTION -->
+    <section id="experience" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index mono-tag">03 // LOGS</span>
+          <h2 class="section-title">Experience</h2>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="cyber-card timeline-card">
+              <div class="timeline-meta">
+                <span class="timeline-date mono-tag">Nov 2026 – Dec 2026</span>
+                <span class="timeline-location mono-tag">Remote</span>
+              </div>
+              <h3 class="timeline-role">Artificial Intelligence Intern</h3>
+              <p class="timeline-company">Swynex Technologies</p>
+              <ul class="timeline-bullets">
+                <li>
+                  Developed three AI applications: SMS Spam Detection, CampusAssist AI Chatbot and AI Resume Analyzer.
+                </li>
+                <li>
+                  Applied NLP, machine learning, prompt engineering and Gemini API integration to build intelligent AI solutions.
+                </li>
+                <li>
+                  Performed model evaluation, automated testing and debugging to improve accuracy, reliability and performance.
+                </li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PROJECTS SECTION -->
+    <section id="projects" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index mono-tag">04 // DEPLOYMENTS</span>
+          <h2 class="section-title">Featured Projects</h2>
+        </div>
+
+        <!-- Category Filter Buttons -->
+        <div class="project-filters" role="group" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn active" data-filter="All">All</button>
+          <button type="button" class="filter-btn" data-filter="GenAI">GenAI</button>
+          <button type="button" class="filter-btn" data-filter="NLP">NLP</button>
+          <button type="button" class="filter-btn" data-filter="ML">ML</button>
+        </div>
+
+        <!-- Project Cards Rendered Dynamically from script.js PROJECTS array -->
+        <div id="projects-grid" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- 6. EDUCATION & CERTIFICATIONS SECTION -->
+    <section id="education" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index mono-tag">05 // CREDENTIALS</span>
+          <h2 class="section-title">Education &amp; Certifications</h2>
+        </div>
+
+        <div class="education-grid">
+          <article class="cyber-card edu-card">
+            <span class="edu-badge mono-tag">DEGREE</span>
+            <h3 class="edu-title">B.Tech Information Technology</h3>
+            <p class="edu-org">Chennai Institute of Technology</p>
+            <div class="edu-details">
+              <span class="mono-tag">Sep 2025 – Apr 2029</span>
+              <span class="edu-highlight mono-tag">CGPA: 8.55</span>
+            </div>
+          </article>
+
+          <article class="cyber-card edu-card">
+            <span class="edu-badge mono-tag">CERTIFICATION</span>
+            <h3 class="edu-title">ADIT Course</h3>
+            <p class="edu-org">BSS Computer Centre</p>
+            <div class="edu-details">
+              <span class="mono-tag">2025</span>
+            </div>
+          </article>
+
+          <article class="cyber-card edu-card">
+            <span class="edu-badge mono-tag">PROBLEM SOLVING</span>
+            <h3 class="edu-title">LeetCode Practice</h3>
+            <p class="edu-org">Data Structures &amp; Algorithms</p>
+            <div class="edu-details">
+              <span class="edu-highlight mono-tag">180 Problems Solved</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CONTACT SECTION -->
+    <section id="contact" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index mono-tag">06 // UPLINK</span>
+          <h2 class="section-title">Get In Touch</h2>
+        </div>
+
+        <div class="contact-grid">
+          <div class="cyber-card contact-info">
+            <h3 class="contact-heading">Direct Channels</h3>
+            <p class="contact-copy">
+              Open to AI/ML internships, collaborative projects, and software engineering opportunities. Feel free to reach out directly or send a message via the form.
+            </p>
+
+            <ul class="contact-links">
+              <li>
+                <span class="contact-label mono-tag">EMAIL</span>
+                <a href="mailto:kpriyadarshini2011@gmail.com" class="contact-value">
+                  kpriyadarshini2011@gmail.com
+                </a>
+              </li>
+              <li>
+                <span class="contact-label mono-tag">GITHUB</span>
+                <a
+                  href="https://github.com/priyadarshinikit2025-del"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="contact-value"
+                >
+                  github.com/priyadarshinikit2025-del
+                </a>
+              </li>
+              <li>
+                <span class="contact-label mono-tag">LINKEDIN</span>
+                <a
+                  href="https://www.linkedin.com/in/priyadarshini-k-043748381"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="contact-value"
+                >
+                  linkedin.com/in/priyadarshini-k-043748381
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!--
+            FORMSPREE SETUP:
+            Replace "YOUR_FORMSPREE_FORM_ID" below with your actual Formspree endpoint ID
+            from https://formspree.io/ (e.g. https://formspree.io/f/xabcdefg).
+          -->
+          <form
+            id="contact-form"
+            class="cyber-card contact-form"
+            action="https://formspree.io/f/YOUR_FORMSPREE_FORM_ID"
+            method="POST"
+            novalidate
+          >
+            <div class="form-group">
+              <label for="contact-name" class="form-label">Name</label>
+              <input
+                type="text"
+                id="contact-name"
+                name="name"
+                class="form-input"
+                placeholder="Enter your name"
+                required
+                autocomplete="name"
+              />
+              <span class="field-error" id="error-name" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-email" class="form-label">Email</label>
+              <input
+                type="email"
+                id="contact-email"
+                name="email"
+                class="form-input"
+                placeholder="you@example.com"
+                required
+                autocomplete="email"
+              />
+              <span class="field-error" id="error-email" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-message" class="form-label">Message</label>
+              <textarea
+                id="contact-message"
+                name="message"
+                rows="4"
+                class="form-input form-textarea"
+                placeholder="Write your message..."
+                required
+              ></textarea>
+              <span class="field-error" id="error-message" aria-live="polite"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-submit" id="submit-btn">
+              <span>Transmit Message</span>
+            </button>
+
+            <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">
+        &copy; 2026 Priyadarshini K. Built with HTML, CSS &amp; Vanilla JavaScript.
+      </p>
+      <a href="#home" class="btn-top" id="back-to-top" aria-label="Back to top">
+        <span>Back to top</span>
+        <span aria-hidden="true">&uarr;</span>
+      </a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
