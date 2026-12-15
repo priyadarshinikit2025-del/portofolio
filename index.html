@@ -65,6 +65,7 @@
 
   <!-- Sticky Navigation Bar -->
   <header class="site-header">
+    <div class="scroll-progress-bar" id="scroll-progress" aria-hidden="true"></div>
     <nav class="navbar container" aria-label="Primary navigation">
       <a href="#home" class="nav-logo" aria-label="Priyadarshini K Home">
         <span class="logo-bracket">[</span>PK<span class="logo-accent">.AI</span><span class="logo-bracket">]</span>
@@ -101,27 +102,40 @@
       <!-- Lightweight Matrix / Cyber Particle Canvas (paused when hidden or reduced motion) -->
       <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
 
+      <!-- Kinetic Typography Backdrop -->
+      <div class="hero-kinetic-bg" aria-hidden="true">
+        <div class="kinetic-ribbon kinetic-ribbon--left">
+          <span>AI/ML // GENERATIVE AI // NLP // GEMINI API // PYTHON // DEEP LEARNING // </span>
+          <span>AI/ML // GENERATIVE AI // NLP // GEMINI API // PYTHON // DEEP LEARNING // </span>
+        </div>
+        <div class="kinetic-ribbon kinetic-ribbon--right">
+          <span>PRIYADARSHINI K // B.TECH IT // SCIKIT-LEARN // STREAMLIT // DSA // </span>
+          <span>PRIYADARSHINI K // B.TECH IT // SCIKIT-LEARN // STREAMLIT // DSA // </span>
+        </div>
+      </div>
+
       <div class="container hero-content">
-        <p class="hero-kicker mono-tag">
+        <p class="hero-kicker mono-tag kinetic-stagger" style="--k-delay: 0ms">
           <span class="status-dot" aria-hidden="true"></span>
           SYS.ONLINE // B.TECH_IT :: AI/ML_FOCUS
         </p>
 
-        <h1 class="hero-title">
-          Hi, I'm
-          <span class="glitch-name" data-text="Priyadarshini K">Priyadarshini K</span>
+        <h1 class="hero-title kinetic-heading" id="hero-kinetic-title">
+          <span class="kinetic-word" style="--k-delay: 90ms">Hi,</span>
+          <span class="kinetic-word" style="--k-delay: 160ms">I'm</span>
+          <span class="glitch-name kinetic-word kinetic-word--accent" data-text="Priyadarshini K" style="--k-delay: 240ms">Priyadarshini K</span>
         </h1>
 
-        <p class="hero-typing-wrap" aria-live="polite">
+        <p class="hero-typing-wrap kinetic-stagger" style="--k-delay: 340ms" aria-live="polite">
           <span class="typing-prefix mono-tag">&gt;_</span>
           <span id="typing-text" class="typing-text">AI/ML Enthusiast</span><span class="typing-cursor" aria-hidden="true">|</span>
         </p>
 
-        <p class="hero-intro">
+        <p class="hero-intro kinetic-stagger" style="--k-delay: 420ms">
           B.Tech Information Technology student crafting practical intelligent applications with NLP, Machine Learning, and the Gemini API.
         </p>
 
-        <div class="hero-actions">
+        <div class="hero-actions kinetic-stagger" style="--k-delay: 500ms">
           <a href="#projects" class="btn btn-primary">
             <span>View Projects</span>
           </a>
@@ -165,29 +179,47 @@
     </section>
 
     <!-- 2. ABOUT SECTION -->
-    <section id="about" class="section reveal">
+    <section id="about" class="section reveal" data-reveal="up">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header" data-reveal="left">
           <span class="section-index mono-tag">01 // PROFILE</span>
           <h2 class="section-title">About Me</h2>
         </div>
 
         <div class="about-grid">
-          <div class="cyber-card about-bio">
-            <div class="card-corner-accent" aria-hidden="true"></div>
-            <p>
-              I am <strong>Priyadarshini K</strong>, a B.Tech Information Technology student at Chennai Institute of Technology (2025–2029, CGPA 8.55) with a strong focus on Artificial Intelligence and Machine Learning.
-            </p>
-            <p>
-              I build practical AI applications powered by Natural Language Processing, classical machine learning, and the Gemini API—turning complex problems into reliable, user-focused tools.
-            </p>
-            <p>
-              Alongside developing end-to-end AI projects and strengthening my fundamentals in Data Structures &amp; Algorithms, I focus on model evaluation, automated testing, and clean engineering practices.
-            </p>
+          <div class="about-top-row">
+            <div class="cyber-card about-bio" data-reveal="up" style="--reveal-delay: 80ms">
+              <div class="card-corner-accent" aria-hidden="true"></div>
+              <p>
+                I am <strong>Priyadarshini K</strong>, a B.Tech Information Technology student at Chennai Institute of Technology (2025–2029, CGPA 8.55) with a strong focus on Artificial Intelligence and Machine Learning.
+              </p>
+              <p>
+                I build practical AI applications powered by Natural Language Processing, classical machine learning, and the Gemini API—turning complex problems into reliable, user-focused tools.
+              </p>
+              <p>
+                Alongside developing end-to-end AI projects and strengthening my fundamentals in Data Structures &amp; Algorithms, I focus on model evaluation, automated testing, and clean engineering practices.
+              </p>
+            </div>
+
+            <figure class="cyber-card about-visual" data-reveal="up" style="--reveal-delay: 160ms">
+              <div class="mask-reveal" data-reveal="mask">
+                <img
+                  src="assets/profile-cyber.svg"
+                  alt="Cyberpunk geometric emblem representing Priyadarshini K AI and Machine Learning profile"
+                  class="mask-reveal-img"
+                  loading="lazy"
+                  width="640"
+                  height="360"
+                />
+              </div>
+              <figcaption class="about-visual-caption mono-tag">
+                ID // PK-2029 :: CHENNAI INSTITUTE OF TECHNOLOGY
+              </figcaption>
+            </figure>
           </div>
 
           <div class="stats-grid" aria-label="Key highlights">
-            <article class="cyber-card stat-card">
+            <article class="cyber-card stat-card" data-reveal="scale" style="--reveal-delay: 100ms">
               <div class="stat-value">
                 <span class="counter" data-target="3" data-decimals="0">3</span>
               </div>
@@ -195,7 +227,7 @@
               <span class="stat-tag mono-tag">NLP // GENAI // ML</span>
             </article>
 
-            <article class="cyber-card stat-card">
+            <article class="cyber-card stat-card" data-reveal="scale" style="--reveal-delay: 200ms">
               <div class="stat-value">
                 <span class="counter" data-target="180" data-decimals="0">180</span><span class="stat-suffix">+</span>
               </div>
@@ -203,7 +235,7 @@
               <span class="stat-tag mono-tag">DSA // ALGORITHMS</span>
             </article>
 
-            <article class="cyber-card stat-card stat-card--highlight">
+            <article class="cyber-card stat-card stat-card--highlight" data-reveal="scale" style="--reveal-delay: 300ms">
               <div class="stat-value">
                 <span class="counter" data-target="97.76" data-decimals="2">97.76</span><span class="stat-suffix">%</span>
               </div>
@@ -216,15 +248,72 @@
     </section>
 
     <!-- 3. SKILLS SECTION -->
-    <section id="skills" class="section reveal">
+    <section id="skills" class="section reveal" data-reveal="up">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header" data-reveal="left">
           <span class="section-index mono-tag">02 // ARSENAL</span>
           <h2 class="section-title">Technical Skills</h2>
         </div>
 
+        <!-- Infinite Moving Technology Marquee -->
+        <div class="tech-marquee" aria-label="Technology stack ticker">
+          <div class="marquee-row marquee-row--left">
+            <ul class="marquee-track">
+              <li class="marquee-item">Python</li>
+              <li class="marquee-item">Machine Learning</li>
+              <li class="marquee-item">Deep Learning</li>
+              <li class="marquee-item">Generative AI</li>
+              <li class="marquee-item">NLP</li>
+              <li class="marquee-item">Gemini API</li>
+              <li class="marquee-item">Scikit-learn</li>
+              <li class="marquee-item">Streamlit</li>
+              <li class="marquee-item">Java</li>
+              <li class="marquee-item">C++</li>
+            </ul>
+            <ul class="marquee-track" aria-hidden="true">
+              <li class="marquee-item">Python</li>
+              <li class="marquee-item">Machine Learning</li>
+              <li class="marquee-item">Deep Learning</li>
+              <li class="marquee-item">Generative AI</li>
+              <li class="marquee-item">NLP</li>
+              <li class="marquee-item">Gemini API</li>
+              <li class="marquee-item">Scikit-learn</li>
+              <li class="marquee-item">Streamlit</li>
+              <li class="marquee-item">Java</li>
+              <li class="marquee-item">C++</li>
+            </ul>
+          </div>
+
+          <div class="marquee-row marquee-row--right">
+            <ul class="marquee-track">
+              <li class="marquee-item">C</li>
+              <li class="marquee-item">Data Structures &amp; Algorithms</li>
+              <li class="marquee-item">Object-Oriented Programming</li>
+              <li class="marquee-item">HTML</li>
+              <li class="marquee-item">CSS</li>
+              <li class="marquee-item">JavaScript</li>
+              <li class="marquee-item">Git</li>
+              <li class="marquee-item">GitHub</li>
+              <li class="marquee-item">VS Code</li>
+              <li class="marquee-item">Google Antigravity</li>
+            </ul>
+            <ul class="marquee-track" aria-hidden="true">
+              <li class="marquee-item">C</li>
+              <li class="marquee-item">Data Structures &amp; Algorithms</li>
+              <li class="marquee-item">Object-Oriented Programming</li>
+              <li class="marquee-item">HTML</li>
+              <li class="marquee-item">CSS</li>
+              <li class="marquee-item">JavaScript</li>
+              <li class="marquee-item">Git</li>
+              <li class="marquee-item">GitHub</li>
+              <li class="marquee-item">VS Code</li>
+              <li class="marquee-item">Google Antigravity</li>
+            </ul>
+          </div>
+        </div>
+
         <div class="skills-grid">
-          <article class="cyber-card skill-card">
+          <article class="cyber-card skill-card" data-reveal="up" style="--reveal-delay: 60ms">
             <h3 class="skill-category">Programming</h3>
             <ul class="badge-list">
               <li class="neon-badge">Python</li>
@@ -234,7 +323,7 @@
             </ul>
           </article>
 
-          <article class="cyber-card skill-card">
+          <article class="cyber-card skill-card" data-reveal="up" style="--reveal-delay: 130ms">
             <h3 class="skill-category">AI / ML</h3>
             <ul class="badge-list">
               <li class="neon-badge">Machine Learning</li>
@@ -245,7 +334,7 @@
             </ul>
           </article>
 
-          <article class="cyber-card skill-card">
+          <article class="cyber-card skill-card" data-reveal="up" style="--reveal-delay: 200ms">
             <h3 class="skill-category">Core</h3>
             <ul class="badge-list">
               <li class="neon-badge">Data Structures &amp; Algorithms</li>
@@ -253,7 +342,7 @@
             </ul>
           </article>
 
-          <article class="cyber-card skill-card">
+          <article class="cyber-card skill-card" data-reveal="up" style="--reveal-delay: 270ms">
             <h3 class="skill-category">Web</h3>
             <ul class="badge-list">
               <li class="neon-badge">HTML</li>
@@ -262,7 +351,7 @@
             </ul>
           </article>
 
-          <article class="cyber-card skill-card">
+          <article class="cyber-card skill-card" data-reveal="up" style="--reveal-delay: 340ms">
             <h3 class="skill-category">Tools</h3>
             <ul class="badge-list">
               <li class="neon-badge">Git</li>
@@ -278,15 +367,15 @@
     </section>
 
     <!-- 4. EXPERIENCE SECTION -->
-    <section id="experience" class="section reveal">
+    <section id="experience" class="section reveal" data-reveal="up">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header" data-reveal="left">
           <span class="section-index mono-tag">03 // LOGS</span>
           <h2 class="section-title">Experience</h2>
         </div>
 
-        <div class="timeline">
-          <article class="timeline-item">
+        <div class="timeline" data-reveal="timeline">
+          <article class="timeline-item" data-reveal="right" style="--reveal-delay: 120ms">
             <div class="timeline-node" aria-hidden="true"></div>
             <div class="cyber-card timeline-card">
               <div class="timeline-meta">
@@ -313,36 +402,56 @@
     </section>
 
     <!-- 5. PROJECTS SECTION -->
-    <section id="projects" class="section reveal">
+    <section id="projects" class="section reveal" data-reveal="up">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header" data-reveal="left">
           <span class="section-index mono-tag">04 // DEPLOYMENTS</span>
           <h2 class="section-title">Featured Projects</h2>
         </div>
 
-        <!-- Category Filter Buttons -->
-        <div class="project-filters" role="group" aria-label="Filter projects by category">
-          <button type="button" class="filter-btn active" data-filter="All">All</button>
-          <button type="button" class="filter-btn" data-filter="GenAI">GenAI</button>
-          <button type="button" class="filter-btn" data-filter="NLP">NLP</button>
-          <button type="button" class="filter-btn" data-filter="ML">ML</button>
+        <!-- Filter Buttons & Horizontal Gallery Controls -->
+        <div class="projects-toolbar">
+          <div class="project-filters" role="group" aria-label="Filter projects by category">
+            <button type="button" class="filter-btn active" data-filter="All">All</button>
+            <button type="button" class="filter-btn" data-filter="GenAI">GenAI</button>
+            <button type="button" class="filter-btn" data-filter="NLP">NLP</button>
+            <button type="button" class="filter-btn" data-filter="ML">ML</button>
+          </div>
+
+          <div class="gallery-controls" aria-label="Horizontal project gallery controls">
+            <span class="gallery-counter mono-tag" id="gallery-counter" aria-live="polite">01 / 03</span>
+            <button type="button" class="gallery-nav-btn" id="gallery-prev" aria-label="Scroll projects left">
+              &larr;
+            </button>
+            <button type="button" class="gallery-nav-btn" id="gallery-next" aria-label="Scroll projects right">
+              &rarr;
+            </button>
+          </div>
         </div>
 
-        <!-- Project Cards Rendered Dynamically from script.js PROJECTS array -->
-        <div id="projects-grid" class="projects-grid"></div>
+        <!-- Horizontal Scrolling Project Gallery (Rendered from script.js PROJECTS array) -->
+        <div class="projects-gallery-shell">
+          <div
+            id="projects-grid"
+            class="projects-gallery"
+            tabindex="0"
+            role="region"
+            aria-label="Horizontal scrolling project gallery"
+          ></div>
+        </div>
       </div>
     </section>
 
     <!-- 6. EDUCATION & CERTIFICATIONS SECTION -->
-    <section id="education" class="section reveal">
+    <section id="education" class="section reveal" data-reveal="up">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header" data-reveal="left">
           <span class="section-index mono-tag">05 // CREDENTIALS</span>
           <h2 class="section-title">Education &amp; Certifications</h2>
         </div>
 
         <div class="education-grid">
-          <article class="cyber-card edu-card">
+          <article class="cyber-card edu-card" data-reveal="up" style="--reveal-delay: 80ms">
             <span class="edu-badge mono-tag">DEGREE</span>
             <h3 class="edu-title">B.Tech Information Technology</h3>
             <p class="edu-org">Chennai Institute of Technology</p>
@@ -352,7 +461,7 @@
             </div>
           </article>
 
-          <article class="cyber-card edu-card">
+          <article class="cyber-card edu-card" data-reveal="up" style="--reveal-delay: 160ms">
             <span class="edu-badge mono-tag">CERTIFICATION</span>
             <h3 class="edu-title">ADIT Course</h3>
             <p class="edu-org">BSS Computer Centre</p>
@@ -361,7 +470,7 @@
             </div>
           </article>
 
-          <article class="cyber-card edu-card">
+          <article class="cyber-card edu-card" data-reveal="up" style="--reveal-delay: 240ms">
             <span class="edu-badge mono-tag">PROBLEM SOLVING</span>
             <h3 class="edu-title">LeetCode Practice</h3>
             <p class="edu-org">Data Structures &amp; Algorithms</p>
@@ -374,15 +483,15 @@
     </section>
 
     <!-- 7. CONTACT SECTION -->
-    <section id="contact" class="section reveal">
+    <section id="contact" class="section reveal" data-reveal="up">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header" data-reveal="left">
           <span class="section-index mono-tag">06 // UPLINK</span>
           <h2 class="section-title">Get In Touch</h2>
         </div>
 
         <div class="contact-grid">
-          <div class="cyber-card contact-info">
+          <div class="cyber-card contact-info" data-reveal="left" style="--reveal-delay: 80ms">
             <h3 class="contact-heading">Direct Channels</h3>
             <p class="contact-copy">
               Open to AI/ML internships, collaborative projects, and software engineering opportunities. Feel free to reach out directly or send a message via the form.
@@ -428,6 +537,8 @@
           <form
             id="contact-form"
             class="cyber-card contact-form"
+            data-reveal="right"
+            style="--reveal-delay: 140ms"
             action="https://formspree.io/f/YOUR_FORMSPREE_FORM_ID"
             method="POST"
             novalidate

@@ -10,6 +10,8 @@ const PROJECTS = [
       'Gemini API app that extracts resume details, analyses skills, performs skill matching with explainable scoring and job-suitability evaluation, and generates personalised improvement recommendations.',
     tags: ['Python', 'Gemini API', 'NLP', 'Prompt Engineering'],
     categories: ['GenAI', 'NLP'],
+    image: 'assets/project-resume.svg',
+    imageAlt: 'AI Resume Analyzer and Job Matcher skill scoring diagram',
     githubUrl: 'https://github.com/priyadarshinikit2025-del/RESUME_ANALYSER',
     demoUrl: '', // Leave empty to hide the "Live Demo" button
   },
@@ -19,6 +21,8 @@ const PROJECTS = [
       'College support chatbot built with the Gemini API and a JSON FAQ knowledge base, featuring a Streamlit interface, context-grounded responses, and robust error handling.',
     tags: ['Python', 'Gemini API', 'Streamlit', 'JSON FAQ'],
     categories: ['GenAI', 'NLP'],
+    image: 'assets/project-chatbot.svg',
+    imageAlt: 'CampusAssist AI Streamlit and JSON FAQ chatbot interface diagram',
     githubUrl: 'https://github.com/priyadarshinikit2025-del/Customer_support_chatbot',
     demoUrl: '',
   },
@@ -28,6 +32,8 @@ const PROJECTS = [
       'NLP classifier using TF-IDF vectorization and Multinomial Naive Bayes trained on the UCI SMS Spam Collection dataset, achieving 97.76% accuracy.',
     tags: ['Python', 'Scikit-learn', 'TF-IDF', 'Naive Bayes'],
     categories: ['NLP', 'ML'],
+    image: 'assets/project-spam.svg',
+    imageAlt: 'SMS Spam Message Detection 97.76 percent accuracy classifier diagram',
     githubUrl: 'https://github.com/priyadarshinikit2025-del/sms_spam',
     demoUrl: '',
   },
@@ -41,10 +47,14 @@ const TYPING_PHRASES = [
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+let revealObserver = null;
+
 document.addEventListener('DOMContentLoaded', () => {
   initMobileNav();
   initScrollSpy();
   initBackToTop();
+  initKineticHero();
+  initScrollProgress();
   initTypingEffect();
   initHeroMatrixCanvas();
   initScrollReveal();
@@ -52,6 +62,67 @@ document.addEventListener('DOMContentLoaded', () => {
   initProjectsSection();
   initContactForm();
 });
+
+/* ---------- Kinetic Hero Pointer Reactivity ---------- */
+function initKineticHero() {
+  const hero = document.getElementById('home');
+  if (!hero || prefersReducedMotion.matches) return;
+
+  let rafPending = false;
+  let targetX = 0;
+  let targetY = 0;
+
+  hero.addEventListener(
+    'pointermove',
+    (event) => {
+      if (event.pointerType === 'touch') return;
+      const rect = hero.getBoundingClientRect();
+      targetX = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+      targetY = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+
+      if (!rafPending) {
+        rafPending = true;
+        requestAnimationFrame(() => {
+          hero.style.setProperty('--kx', targetX.toFixed(3));
+          hero.style.setProperty('--ky', targetY.toFixed(3));
+          rafPending = false;
+        });
+      }
+    },
+    { passive: true }
+  );
+
+  hero.addEventListener('pointerleave', () => {
+    hero.style.setProperty('--kx', '0');
+    hero.style.setProperty('--ky', '0');
+  });
+}
+
+/* ---------- Scroll Progress Indicator ---------- */
+function initScrollProgress() {
+  let ticking = false;
+
+  const updateProgress = () => {
+    const doc = document.documentElement;
+    const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+    const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    doc.style.setProperty('--scroll-progress', progress.toFixed(4));
+    ticking = false;
+  };
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateProgress);
+      }
+    },
+    { passive: true }
+  );
+
+  updateProgress();
+}
 
 /* ---------- Back to Top Button ---------- */
 function initBackToTop() {
@@ -247,17 +318,30 @@ function initHeroMatrixCanvas() {
   });
 }
 
-/* ---------- 5. Scroll Reveal Animations ---------- */
-function initScrollReveal() {
-  const revealEls = document.querySelectorAll('.reveal');
-  if (!revealEls.length) return;
+/* ---------- 5. Scroll-Triggered Reveal & Mask Animations ---------- */
+function observeRevealTargets(root = document) {
+  const targets = root.querySelectorAll('.reveal, [data-reveal]');
+  if (!targets.length) return;
 
-  if (prefersReducedMotion.matches || !('IntersectionObserver' in window)) {
-    revealEls.forEach((el) => el.classList.add('is-visible'));
+  if (prefersReducedMotion.matches || !revealObserver) {
+    targets.forEach((el) => el.classList.add('is-visible'));
     return;
   }
 
-  const observer = new IntersectionObserver(
+  targets.forEach((el) => {
+    if (!el.classList.contains('is-visible')) {
+      revealObserver.observe(el);
+    }
+  });
+}
+
+function initScrollReveal() {
+  if (prefersReducedMotion.matches || !('IntersectionObserver' in window)) {
+    observeRevealTargets(document);
+    return;
+  }
+
+  revealObserver = new IntersectionObserver(
     (entries, obs) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -266,10 +350,10 @@ function initScrollReveal() {
         }
       });
     },
-    { threshold: 0.12 }
+    { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
   );
 
-  revealEls.forEach((el) => observer.observe(el));
+  observeRevealTargets(document);
 }
 
 /* ---------- 6. Animated Counters (About Section) ---------- */
@@ -327,17 +411,36 @@ function initCounters() {
   observer.observe(statsContainer);
 }
 
-/* ---------- 7. Projects Grid & Category Filters ---------- */
+/* ---------- 7. Horizontal Scrolling Project Gallery & Filters ---------- */
 function initProjectsSection() {
-  const grid = document.getElementById('projects-grid');
+  const gallery = document.getElementById('projects-grid');
   const filterBtns = document.querySelectorAll('.filter-btn');
-  if (!grid) return;
+  const prevBtn = document.getElementById('gallery-prev');
+  const nextBtn = document.getElementById('gallery-next');
+  const counterEl = document.getElementById('gallery-counter');
+  if (!gallery) return;
 
   const createProjectCard = (project) => {
     const card = document.createElement('article');
     card.className = 'cyber-card project-card';
 
     const topSection = document.createElement('div');
+
+    if (project.image) {
+      const thumbWrap = document.createElement('div');
+      thumbWrap.className = 'project-thumb-wrap mask-reveal';
+      thumbWrap.setAttribute('data-reveal', 'mask');
+
+      const img = document.createElement('img');
+      img.src = project.image;
+      img.alt = project.imageAlt || `${project.title} preview`;
+      img.className = 'mask-reveal-img';
+      img.loading = 'eager';
+      img.width = 640;
+      img.height = 340;
+      thumbWrap.appendChild(img);
+      topSection.appendChild(thumbWrap);
+    }
 
     const header = document.createElement('div');
     header.className = 'project-header';
@@ -401,16 +504,65 @@ function initProjectsSection() {
     return card;
   };
 
+  const getStepWidth = () => {
+    const firstCard = gallery.querySelector('.project-card');
+    if (!firstCard) return 400;
+    const gap = parseFloat(getComputedStyle(gallery).gap) || 20;
+    return firstCard.getBoundingClientRect().width + gap;
+  };
+
+  const updateGalleryControls = () => {
+    const cards = gallery.querySelectorAll('.project-card');
+    const total = cards.length;
+    const maxScroll = Math.max(0, gallery.scrollWidth - gallery.clientWidth);
+    const step = getStepWidth();
+    const currentIndex =
+      total === 0 ? 0 : Math.min(total, Math.round(gallery.scrollLeft / step) + 1);
+
+    if (counterEl) {
+      const pad = (n) => String(n).padStart(2, '0');
+      counterEl.textContent = `${pad(currentIndex)} / ${pad(total)}`;
+    }
+    if (prevBtn) prevBtn.disabled = gallery.scrollLeft <= 4;
+    if (nextBtn) nextBtn.disabled = maxScroll <= 4 || gallery.scrollLeft >= maxScroll - 4;
+  };
+
+  const scrollGalleryBy = (direction) => {
+    gallery.scrollBy({
+      left: direction * getStepWidth(),
+      behavior: prefersReducedMotion.matches ? 'auto' : 'smooth',
+    });
+  };
+
+  if (prevBtn) prevBtn.addEventListener('click', () => scrollGalleryBy(-1));
+  if (nextBtn) nextBtn.addEventListener('click', () => scrollGalleryBy(1));
+
+  gallery.addEventListener('scroll', updateGalleryControls, { passive: true });
+  gallery.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      scrollGalleryBy(1);
+    } else if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      scrollGalleryBy(-1);
+    }
+  });
+  window.addEventListener('resize', updateGalleryControls, { passive: true });
+
   const renderProjects = (filter = 'All') => {
-    grid.innerHTML = '';
+    gallery.innerHTML = '';
     const filtered =
       filter === 'All'
         ? PROJECTS
         : PROJECTS.filter((project) => project.categories.includes(filter));
 
     filtered.forEach((project) => {
-      grid.appendChild(createProjectCard(project));
+      gallery.appendChild(createProjectCard(project));
     });
+
+    gallery.scrollLeft = 0;
+    observeRevealTargets(gallery);
+    requestAnimationFrame(updateGalleryControls);
   };
 
   filterBtns.forEach((btn) => {

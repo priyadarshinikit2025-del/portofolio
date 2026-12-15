@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" role="img" aria-label="SMS Spam Message Detection classifier visual diagram">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#110622"/>
+      <stop offset="100%" stop-color="#090c1c"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="340" fill="url(#bg3)"/>
+  <!-- Shield / Classifier -->
+  <path d="M320 52 L420 92 L420 176 C420 232 374 274 320 294 C266 274 220 232 220 176 L220 92 Z" fill="#100d28" stroke="#fcee0a" stroke-width="2.5"/>
+  <text x="320" y="156" text-anchor="middle" font-family="monospace" font-weight="700" font-size="34" fill="#fcee0a">97.76%</text>
+  <text x="320" y="186" text-anchor="middle" font-family="monospace" font-size="13" fill="#00f0ff">ACCURACY</text>
+  <text x="320" y="212" text-anchor="middle" font-family="monospace" font-size="11" fill="#9a9ac0">TF-IDF + NAIVE BAYES</text>
+  <!-- Left & Right tags -->
+  <rect x="44" y="114" width="144" height="38" rx="5" fill="#ff2bd6" fill-opacity="0.16" stroke="#ff2bd6"/>
+  <text x="116" y="138" text-anchor="middle" font-family="monospace" font-size="13" fill="#ff2bd6">SPAM FILTER</text>
+  <rect x="452" y="114" width="144" height="38" rx="5" fill="#00f0ff" fill-opacity="0.16" stroke="#00f0ff"/>
+  <text x="524" y="138" text-anchor="middle" font-family="monospace" font-size="13" fill="#00f0ff">HAM VERIFIED</text>
+  <rect x="44" y="188" width="144" height="38" rx="5" fill="#9d4edd" fill-opacity="0.18" stroke="#9d4edd"/>
+  <text x="116" y="212" text-anchor="middle" font-family="monospace" font-size="12" fill="#e6e6ff">UCI DATASET</text>
+  <rect x="452" y="188" width="144" height="38" rx="5" fill="#9d4edd" fill-opacity="0.18" stroke="#9d4edd"/>
+  <text x="524" y="212" text-anchor="middle" font-family="monospace" font-size="12" fill="#e6e6ff">SCIKIT-LEARN</text>
+</svg>
